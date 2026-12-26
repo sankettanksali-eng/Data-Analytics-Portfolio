@@ -31,6 +31,6 @@ Projects focused on customer behaviour and segmentation.
 
 ## Contact
 
-- GitHub: [My GitHub](https://github.com/sankettanksali-eng)
-- LinkedIn: [Add your LinkedIn URL]
+- GitHub: [[My GitHub](https://github.com/sankettanksali-eng)](https://github.com/sankettanksali-eng/Data-Analytics-Portfolio.git)
+- LinkedIn: www.linkedin.com/in/sanket-tanksali-3a6b953z9
 - Email: sankettanksali@gmail.com
