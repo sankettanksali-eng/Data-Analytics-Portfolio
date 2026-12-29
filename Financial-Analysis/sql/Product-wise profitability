@@ -1,0 +1,22 @@
+
+SELECT
+    product_code,
+    product,
+    SUM(sold_quantity) AS units_sold,
+    ROUND(SUM(net_sales), 2) AS net_sales,
+    ROUND(SUM(manufacturing_cost_total), 2)
+        AS manufacturing_cost,
+    ROUND(SUM(freight_cost_total), 2)
+        AS freight_cost,
+    ROUND(SUM(estimated_net_profit), 2)
+        AS estimated_profit,
+
+    ROUND(
+        SUM(estimated_net_profit)
+        / NULLIF(SUM(net_sales), 0) * 100,
+        2
+    ) AS profit_margin_pct
+
+FROM vw_financial_analysis
+GROUP BY product_code, product
+ORDER BY estimated_profit DESC;
