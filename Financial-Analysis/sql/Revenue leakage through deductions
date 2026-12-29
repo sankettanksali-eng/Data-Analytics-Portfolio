@@ -1,0 +1,29 @@
+
+SELECT
+    fiscal_year,
+
+    ROUND(SUM(gross_sales), 2)
+        AS gross_sales,
+
+    ROUND(SUM(pre_invoice_discount), 2)
+        AS pre_invoice_discount,
+
+    ROUND(SUM(post_invoice_discount), 2)
+        AS post_invoice_discount,
+
+    ROUND(SUM(post_invoice_other_deductions), 2)
+        AS other_deductions,
+
+    ROUND(
+        SUM(gross_sales) - SUM(net_sales), 2
+    ) AS total_revenue_deductions,
+
+    ROUND(
+        (SUM(gross_sales) - SUM(net_sales))
+        / NULLIF(SUM(gross_sales), 0) * 100,
+        2
+    ) AS deduction_percentage
+
+FROM vw_financial_analysis
+GROUP BY fiscal_year
+ORDER BY fiscal_year;
