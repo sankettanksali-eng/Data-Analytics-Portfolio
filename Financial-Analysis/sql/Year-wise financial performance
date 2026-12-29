@@ -1,0 +1,10 @@
+
+SELECT
+    fiscal_year,
+    ROUND(SUM(gross_sales), 2) AS gross_sales,
+    ROUND(SUM(net_sales), 2) AS net_sales,
+    ROUND(SUM(total_cost), 2) AS total_cost,
+    ROUND(SUM(estimated_net_profit), 2) AS profit
+FROM vw_financial_analysis
+GROUP BY fiscal_year
+ORDER BY fiscal_year;
