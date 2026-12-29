@@ -1,0 +1,74 @@
+
+SELECT
+    s.fiscal_year,
+    ROUND(SUM(s.actual_quantity), 0)
+        AS actual_quantity,
+    ROUND(SUM(f.forecast_quantity), 0)
+        AS forecast_quantity,
+
+    ROUND(
+        SUM(s.actual_quantity) -
+        SUM(f.forecast_quantity), 0
+    ) AS quantity_variance,
+
+    ROUND(
+        (
+            SUM(s.actual_quantity) -
+            SUM(f.forecast_quantity)
+        ) / NULLIF(SUM(f.forecast_quantity), 0) * 100,
+        2
+    ) AS variance_percentage
+
+FROM
+(
+    SELECT
+        DATE_FORMAT(date, '%Y-%m-01') AS month_date,
+        product_code,
+        customer_code,
+        market,
+        platform,
+        channel,
+        YEAR(date) +
+            CASE WHEN MONTH(date) >= 9
+                 THEN 1 ELSE 0 END AS fiscal_year,
+        SUM(sold_quantity) AS actual_quantity
+    FROM gdb041.fact_sales_monthly
+    GROUP BY
+        DATE_FORMAT(date, '%Y-%m-01'),
+        product_code,
+        customer_code,
+        market,
+        platform,
+        channel,
+        fiscal_year
+) s
+
+JOIN
+(
+    SELECT
+        DATE_FORMAT(date, '%Y-%m-01') AS month_date,
+        product_code,
+        customer_code,
+        market,
+        platform,
+        channel,
+        SUM(forecast_quantity) AS forecast_quantity
+    FROM gdb041.fact_forecast_monthly
+    GROUP BY
+        DATE_FORMAT(date, '%Y-%m-01'),
+        product_code,
+        customer_code,
+        market,
+        platform,
+        channel
+) f
+
+ON s.month_date = f.month_date
+AND s.product_code = f.product_code
+AND s.customer_code = f.customer_code
+AND s.market = f.market
+AND s.platform = f.platform
+AND s.channel = f.channel
+
+GROUP BY s.fiscal_year
+ORDER BY s.fiscal_year;
