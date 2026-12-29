@@ -1,57 +1,67 @@
-
-# Financial View – Business Performance Analysis
+# Financial Analysis – Revenue, Cost & Profitability Analysis
 
 ## 1. Business Problem
-Analyse the company's financial performance by evaluating gross sales, deductions, net sales, cost of goods sold, gross margin and net profitability.
 
-The objective is to understand how revenue moves through different cost components and identify factors affecting overall profitability.
+AtliQ Hardware operates across multiple products, customers and international markets. The objective of this project is to analyze its financial performance by examining sales revenue, discounts, manufacturing costs, freight expenses and profitability.
+
+The project aims to identify revenue leakage, understand cost structures and evaluate financial performance across different business segments.
 
 ## 2. Dataset Source
-Multiple CSV datasets containing:
-- Customer and market information
-- Product information
-- Monthly sales transactions
-- Sales forecasts
-- Gross prices
-- Manufacturing costs
-- Freight costs
-- Pre-invoice and post-invoice deductions
-- Actuals and estimates
+
+The project uses two MySQL databases:
+
+- gdb041: Sales, forecast and business dimension data.
+- gdb056: Gross pricing, manufacturing costs, freight costs and invoice deductions.
 
 ## 3. Tools Used
-- SQL – Data extraction, cleaning, joins and analysis
-- Microsoft Power BI – Dashboard development
-- Power Query – Data transformation and integration
-- DAX – Financial calculations and KPI measures
 
-## 4. Data Cleaning & Preparation
-- Imported multiple CSV datasets.
-- Identified and removed duplicate customer records.
-- Integrated monthly sales and forecast information.
-- Combined supporting financial datasets using relevant product and date attributes.
-- Prepared structured data for financial reporting and analysis.
+- MySQL
+- SQL
+- Power BI
+- Microsoft Excel
+- Power Query
 
-## 5. Analysis
-Developed financial calculations and analysed:
-- Gross Sales
-- Pre-Invoice Deductions
-- Net Invoice Sales
-- Post-Invoice Deductions
-- Net Sales
-- Cost of Goods Sold (COGS)
-- Gross Margin and Gross Margin %
-- Operational Expenses
-- Net Profit and Net Profit %
+## 4. Data Cleaning
 
-Also analysed monthly trends, year-over-year performance, regional profitability and product segments.
+- Examined dataset structure and record counts.
+- Checked missing values and duplicate records.
+- Identified invalid sales quantities and financial percentages.
+- Reviewed date ranges and financial year classifications.
+- Validated financial reference data.
+
+## 5. Data Integration & Analysis
+
+- Integrated sales data with pricing and cost information.
+- Calculated gross sales and net sales.
+- Analyzed pre-invoice and post-invoice deductions.
+- Calculated manufacturing and freight costs.
+- Evaluated estimated profitability.
+- Compared actual sales quantities against forecasts.
+- Analyzed product, customer and market-level performance.
 
 ## 6. Key Insights
-To be documented using actual dashboard findings and verified figures.
 
-## 7. Recommendations
-To be developed based on the financial findings, focusing on cost control, margin improvement and profitability.
+The analysis will identify:
+
+- Products contributing the highest estimated profit.
+- Markets with higher freight and other costs.
+- Customers generating the highest net sales.
+- Revenue deductions across financial years.
+- Financial performance trends.
+- Differences between forecast and actual sales.
+
+## 7. Business Recommendations
+
+Based on the actual findings, recommendations will focus on:
+
+- Reviewing discount policies to reduce revenue leakage.
+- Monitoring manufacturing and logistics costs.
+- Evaluating product-level profitability.
+- Improving financial planning and sales forecasting.
+- Identifying markets and customers with opportunities for improved margins.
 
 ## 8. Final Output
-Developed an interactive Power BI Finance View dashboard featuring financial KPIs, profit and loss analysis, monthly performance trends and regional profitability comparisons.
 
-The dashboard provides a consolidated view of financial performance to support business monitoring and decision-making.
+An interactive Power BI dashboard presenting financial KPIs, revenue trends, cost analysis, product profitability, market performance and financial deductions.
+
+The project demonstrates the use of SQL for data cleaning, integration, financial calculations and business analysis.
